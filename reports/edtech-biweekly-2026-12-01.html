@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EdTech 雙週報 · 2026-12-01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1320; --panel:#161b2e; --panel2:#1d2336;
+    --card:#ffffff; --card-border:#e4e7ef;
+    --ink:#11151f; --ink-soft:#5b6473; --muted:#8b93a4;
+    --accent:#4f7cff; --accent-2:#22c3a6;
+    --hi:#ffd54a; --tag-design:#1f8a5b; --tag-design-bg:#e3f6ec;
+    --tag-context:#6b7280; --tag-context-bg:#eef0f4;
+    --shadow:0 1px 3px rgba(10,15,30,.08),0 8px 24px rgba(10,15,30,.06);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg);
+    font-family:"Noto Sans TC","Inter",system-ui,-apple-system,sans-serif;
+    color:var(--ink); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px 64px;}
+
+  /* Header */
+  header.top{
+    background:linear-gradient(135deg,#141a2e 0%,#222c4d 100%);
+    color:#fff; padding:34px 0 30px; border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;padding-bottom:0;}
+  .brand{display:flex;align-items:center;gap:14px;}
+  .logo{
+    width:46px;height:46px;border-radius:12px;flex:none;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#fff;
+    font-family:"Inter",sans-serif;
+  }
+  a.logo{text-decoration:none;cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;}
+  a.logo:hover{transform:scale(1.06);box-shadow:0 0 0 3px rgba(79,124,255,.45);}
+  a.logo:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+  .brand h1{font-size:25px;margin:0;font-weight:900;letter-spacing:.3px;}
+  .brand p{margin:2px 0 0;color:#aeb7cd;font-size:13.5px;}
+  .issue{text-align:right;}
+  .issue .date{font-family:"Inter",sans-serif;font-weight:800;font-size:22px;color:#fff;}
+  .issue .label{font-size:12px;color:#8b95ad;letter-spacing:2px;text-transform:uppercase;}
+  .scope{
+    margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;
+  }
+  .scope span{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+    color:#cdd5e6;font-size:12px;padding:4px 11px;border-radius:20px;
+  }
+
+  /* Highlights */
+  section.hi-block{
+    background:var(--panel); margin-top:26px;border-radius:18px;padding:26px 26px 12px;
+    border:1px solid rgba(255,255,255,.05);
+  }
+  .hi-block h2{color:#fff;font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:9px;}
+  .hi-block .sub{color:#8b95ad;font-size:13px;margin:0 0 16px;}
+  .hi-dot{width:9px;height:9px;border-radius:50%;background:var(--hi);box-shadow:0 0 0 4px rgba(255,213,74,.18);}
+  ol.hilist{list-style:none;counter-reset:h;margin:0;padding:0;}
+  ol.hilist li{
+    counter-increment:h;position:relative;padding:14px 4px 16px 56px;
+    border-top:1px solid rgba(255,255,255,.06);color:#dfe5f1;font-size:14.5px;
+  }
+  ol.hilist li:first-child{border-top:none;}
+  ol.hilist li::before{
+    content:counter(h,decimal-leading-zero);position:absolute;left:0;top:13px;
+    font-family:"Inter",sans-serif;font-weight:800;font-size:15px;color:var(--accent);
+    background:rgba(79,124,255,.12);width:38px;height:38px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  ol.hilist li b{color:#fff;font-weight:700;}
+  ol.hilist li .meta{display:block;color:#8b95ad;font-size:12px;margin-top:3px;}
+  ol.hilist li .hi-src{display:inline-block;margin-top:8px;font-family:"Inter",sans-serif;font-size:12px;font-weight:600;color:#8fb0ff;text-decoration:none;}
+  ol.hilist li .hi-src:hover{text-decoration:underline;}
+
+  /* Toggle bar */
+  .toolbar{
+    position:sticky;top:0;z-index:10;margin-top:30px;
+    background:rgba(15,19,32,.92);backdrop-filter:blur(8px);
+    padding:14px 4px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  .toolbar h2{color:#fff;font-size:17px;margin:0;}
+  .switch{display:flex;align-items:center;gap:10px;color:#cdd5e6;font-size:13px;cursor:pointer;user-select:none;}
+  .switch input{display:none;}
+  .track{width:44px;height:24px;border-radius:20px;background:#33405e;position:relative;transition:.2s;flex:none;}
+  .track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;}
+  .switch input:checked + .track{background:var(--tag-design);}
+  .switch input:checked + .track::after{transform:translateX(20px);}
+
+  /* Category */
+  .cat{margin-top:30px;}
+  .cat-head{display:flex;align-items:center;gap:11px;margin-bottom:14px;}
+  .cat-head .ico{
+    width:34px;height:34px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;font-size:17px;
+    background:var(--panel2);border:1px solid rgba(255,255,255,.07);
+  }
+  .cat-head h3{color:#fff;font-size:17px;margin:0;font-weight:700;}
+  .cat-head .count{color:#8b95ad;font-size:12.5px;margin-left:auto;}
+
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:720px){.cards{grid-template-columns:1fr;}}
+  .card{
+    background:var(--card);border:1px solid var(--card-border);border-radius:14px;
+    padding:17px 17px 15px;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  }
+  .card .tags{display:flex;gap:7px;align-items:center;margin-bottom:9px;flex-wrap:wrap;}
+  .tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;letter-spacing:.3px;}
+  .tag.design{color:var(--tag-design);background:var(--tag-design-bg);}
+  .tag.context{color:var(--tag-context);background:var(--tag-context-bg);}
+  .tag.region{color:#9a5b00;background:#fdeccb;}
+  .card h4{margin:0 0 7px;font-size:15.5px;line-height:1.45;color:var(--ink);font-weight:700;}
+  .card .lead{font-size:13.5px;color:var(--ink-soft);margin:0 0 11px;}
+  .card .foryou{
+    background:#f4f7ff;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+    padding:9px 12px;font-size:13px;color:#324063;margin:0 0 12px;
+  }
+  .card .foryou b{color:var(--accent);font-weight:700;}
+  .card .conf{font-size:11.5px;color:var(--muted);margin:0 0 11px;font-family:"Inter",sans-serif;}
+  .card .conf b{color:var(--ink-soft);font-weight:600;}
+  .card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #eef0f5;padding-top:11px;}
+  .card .src{font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
+  .card .src:hover{text-decoration:underline;}
+  .card .date{font-size:12px;color:var(--muted);font-family:"Inter",sans-serif;}
+  .empty{
+    grid-column:1/-1;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.14);
+    border-radius:12px;color:#8b95ad;font-size:13.5px;padding:18px;text-align:center;line-height:1.7;
+  }
+  .hidden{display:none !important;}
+
+  /* 取樣方式說明 */
+  .method{
+    margin-top:30px;background:var(--panel);border:1px solid rgba(255,255,255,.06);
+    border-radius:14px;padding:18px 20px;color:#aeb7cd;font-size:12.5px;line-height:1.75;
+  }
+  .method b{color:#dfe5f1;}
+  .method p{margin:0 0 10px;}
+  .method p:last-child{margin-bottom:0;}
+
+  footer{margin-top:30px;text-align:center;color:#6c768c;font-size:12px;line-height:1.8;}
+  footer .ftag{color:#8b95ad;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <a class="logo" href="../index.html" title="回歷史總表：查看全部期數" aria-label="回歷史總表，查看全部期數">ET</a>
+      <div>
+        <h1>EdTech 雙週報</h1>
+        <p>給 EdTech UX Designer 的雙週產業掃描 · 北美優先</p>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="label">本期執行日期</div>
+      <div class="date">2026.12.01</div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:0;">
+    <div class="scope">
+      <span>蒐集區間：2026/11/16 – 12/01</span>
+      <span>地區：US › APAC › EU</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HIGHLIGHTS -->
+  <section class="hi-block">
+    <h2><span class="hi-dot"></span>本期最該關注</h2>
+    <p class="sub">依設計決策影響程度排序，競品動態優先</p>
+    <ol class="hilist">
+      <li>
+        <b>Microsoft 新增管理設定，可把學生的 Copilot 鎖定只用 Study and Learn</b>：Microsoft 11/23 公告，M365 系統管理中心可預選並鎖定 Copilot 只使用 Study and Learn；開啟後學生無法使用標準 Copilot Chat、其他代理程式或其他 Copilot 功能。鎖定只適用學生、套用整個租用戶；K-12 租用戶預設已預選。
+        <span class="meta">→ 競品讓管理員一鍵限定學生端 AI 的範圍。</span>
+        <a class="hi-src" href="https://techcommunity.microsoft.com/blog/educationblog/lock-copilot-chat-to-study-and-learn-for-students/4576011" target="_blank" rel="noopener">來源：Microsoft Education Blog（2026-11-23） ↗</a>
+      </li>
+      <li>
+        <b>Microsoft 教師可從 Assignments 指派 Study and Learn 或 Copilot，Study and Learn 自動帶入作業說明</b>：Microsoft 11/17 公告，可在 Teams 或透過 Microsoft 365 LTI 在 LMS 的 Assignments 中指派；Study and Learn 會自動帶入作業標題、說明與支援的檔案，Copilot 則不會。學生須年滿 13 歲並啟用 Copilot Chat。
+        <span class="meta">→ 競品把 AI 對話接到作業脈絡上。</span>
+        <a class="hi-src" href="https://techcommunity.microsoft.com/blog/educationblog/assign-study-and-learn-or-copilot-from-assignments/4572691" target="_blank" rel="noopener">來源：Microsoft Education Blog（2026-11-17） ↗</a>
+      </li>
+      <li>
+        <b>Boxlight 第三季財報：營收 3,010 萬美元，稱 Clevertouch 升為北美第四大互動顯示器品牌</b>：Boxlight 11/17 公布，營收成長至 3,010 萬美元、毛利率 37.1%，淨損 100 萬美元，較去年同期改善 83.5%；公司稱 Clevertouch 市占提升，成為北美第四大互動顯示器品牌。貸方對截至 9/30 的違約給予有限豁免。
+        <span class="meta">→ IFP 競品在北美的排名往前。</span>
+        <a class="hi-src" href="https://finviz.com/news/424117/boxlight-reports-third-quarter-2026-financial-results" target="_blank" rel="noopener">來源：Boxlight 財報新聞稿（Business Wire 轉載，2026-11-17） ↗</a>
+      </li>
+      <li>
+        <b>SMART 在 DIDAC India 2026 展出印度製造的 SMART Board JX 與 GX Plus 系列，教師可圈選畫面內容啟動搜尋</b>：Digital Terminal 報導，兩個系列皆在印度製造，教師可在螢幕上圈選內容啟動搜尋；同場展示 Lumio，支援英語與印地語，AI Assist 對齊 NCERT 課綱。
+        <span class="meta">→ IFP 競品把圈選搜尋做進大屏。</span>
+        <a class="hi-src" href="https://digitalterminal.in/device/smart-technologies-showcases-made-in-india-ai-powered-interactive-boards-at-didac-india-2026" target="_blank" rel="noopener">來源：Digital Terminal（2026-11-30） ↗</a>
+      </li>
+      <li>
+        <b>EdWeek Market Brief 學區採購優先序調查：課堂科技的輿論明顯轉向，推動課堂遠離螢幕、回到紙本</b>：EdWeek Market Brief 11/19 發布 EdWeek Research Center 全國調查摘要，指出公眾對課堂科技使用的看法明顯轉變，K-12 主管對未來支出能力愈來愈悲觀。
+        <span class="meta">→ 採購端的螢幕態度轉向。</span>
+        <a class="hi-src" href="https://marketbrief.edweek.org/education-market/school-district-purchasing-priorities-in-2027-28/2026/11" target="_blank" rel="noopener">來源：EdWeek Market Brief（2026-11-19） ↗</a>
+      </li>
+    </ol>
+  </section>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <h2>本期結果</h2>
+    <label class="switch">
+      <span>只看「影響設計決策」</span>
+      <input type="checkbox" id="designOnly">
+      <span class="track"></span>
+    </label>
+  </div>
+
+  <section class="cat" data-cat="法規">
+    <div class="cat-head">
+      <div class="ico">⚖️</div><h3>法規 / 政策</h3>
+      <span class="count"></span>
+    </div>
+    <div class="cards">
+      <article class="card" data-level="context">
+        <div class="tags"><span class="tag context">背景脈絡</span><span class="tag region">US · 聯邦經費</span></div>
+        <h4>參議院撥款委員會 FY27 方案給教育部 939 億美元、增加 19%，Title I 持平</h4>
+        <p class="lead">K-12 Dive 報導，參議院撥款委員會的 FY27 方案給教育部 939 億美元，較 FY26 增加 19%；Title I 維持 184 億美元，特殊教育多 5,000 萬美元、達 155 億美元。臨時撥款法案把 FY27 期限延到 12/11。參議員 Murray 表示，法案無法阻止教育部遭到拆解。</p>
+        <div class="foryou"><b>對你而言：</b>Title I 持平，學區可動用的經費沒有變多。學區比價時，自家產品能拿出哪些課堂使用成效給採購者看？</div>
+        <p class="conf"><b>信心：高</b>　·　來源類型：產業媒體報導（K-12 Dive）</p>
+        <div class="foot"><a class="src" href="https://www.k12dive.com/news/senate-committees-fy27-plan-gives-education-department-19-boost/875240/" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-19</span></div>
+      </article>
+      <article class="card" data-level="context">
+        <div class="tags"><span class="tag context">背景脈絡</span><span class="tag region">US · 教育部</span></div>
+        <h4>教育部監察長：組織重整涉及 17 個辦公室中的 16 個，帶來管理挑戰</h4>
+        <p class="lead">K-12 Dive 報導教育部監察長的管理挑戰報告：人事變動涉及 17 個辦公室中的 16 個，員工從逾 4,000 人縮減至少 40%；報告寫道，如此幅度的變動可能帶來員工抗拒、疲勞與不確定性。另據參議員 Sanders 的報告，民權辦公室（OCR）2025 年整體只結案 1%。</p>
+        <div class="foryou"><b>對你而言：</b>聯邦申訴處理變慢，學區更依賴採購前自行把關。學區審查無障礙時，自家產品有現成的符合性文件可交嗎？</div>
+        <p class="conf"><b>信心：高</b>　·　來源類型：產業媒體報導監察長報告（K-12 Dive）</p>
+        <div class="foot"><a class="src" href="https://www.k12dive.com/news/education-department-faces-management-challenges-from-recent-changes-watch/875253/" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-19</span></div>
+      </article>
+      <article class="card" data-level="context">
+        <div class="tags"><span class="tag context">背景脈絡</span><span class="tag region">EU · 英格蘭</span></div>
+        <h4>英格蘭課綱改革：強化數位、媒體與金融素養，新增「資料與 AI」等職業類 GCSE</h4>
+        <p class="lead">英國政府 11/30 公告國家課綱改革：課綱審查建議強化數位、媒體與金融素養；新的職業類 GCSE 擬涵蓋資料與 AI、工程與機器人。諮詢 11/30 開始，新課綱 2027 年夏季公布、2028 年 9 月開始授課，新 GCSE 自 2029 年 9 月起；GCSE 考試時間約減少 3 小時。</p>
+        <div class="foryou"><b>對你而言：</b>數位素養寫進課綱，教學內容跟著改。英國老師能在自家教案資源庫裡，用新課綱的單元找到教材嗎？</div>
+        <p class="conf"><b>信心：高</b>　·　來源類型：政府公告（GOV.UK）</p>
+        <div class="foot"><span><a class="src" href="https://www.gov.uk/government/news/new-curriculum-will-make-school-unmissable" target="_blank" rel="noopener">來源 ↗</a>　<a class="src" href="https://www.gov.uk/government/news/curriculum-overhaul-matched-by-testing-shake-up-to-help-every-child-succeed" target="_blank" rel="noopener">考試改革 ↗</a></span><span class="date">2026-11-30</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cat" data-cat="IFP">
+    <div class="cat-head">
+      <div class="ico">🖥️</div><h3>IFP 互動大屏</h3>
+      <span class="count"></span>
+    </div>
+    <div class="cards">
+      <article class="card" data-level="context">
+        <div class="tags"><span class="tag context">背景脈絡</span><span class="tag region">US · 競品 · 財務</span></div>
+        <h4>Boxlight 第三季財報：營收 3,010 萬美元，稱 Clevertouch 升為北美第四大互動顯示器品牌</h4>
+        <p class="lead">Boxlight 11/17 公布第三季財報：營收成長至 3,010 萬美元、毛利率 37.1%；淨損 100 萬美元，較去年同期的 620 萬美元改善 83.5%。公司稱 Clevertouch 市占提升，成為北美第四大互動顯示器品牌。優先擔保定期貸款減少約 230 萬美元至 3,000 萬美元，貸方對截至 9/30 的違約給予有限豁免。</p>
+        <div class="foryou"><b>對你而言：</b>競品在財務壓力下仍拿下北美市占。北美學區試用大屏時，自家與競品的課中操作差異，前幾分鐘看得出來嗎？</div>
+        <p class="conf"><b>信心：高</b>　·　來源類型：競品官方財報新聞稿（Business Wire，經 Finviz 轉載）；市占排名為公司自述</p>
+        <div class="foot"><a class="src" href="https://finviz.com/news/424117/boxlight-reports-third-quarter-2026-financial-results" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-17</span></div>
+      </article>
+      <article class="card" data-level="design">
+        <div class="tags"><span class="tag design">影響設計決策</span><span class="tag region">APAC · 印度 · 競品</span></div>
+        <h4>SMART 在 DIDAC India 2026 展出印度製造的 SMART Board JX 與 GX Plus 系列，教師可圈選畫面內容啟動搜尋</h4>
+        <p class="lead">Digital Terminal 報導，SMART 在 DIDAC India 2026 展出新的 SMART Board JX 與 GX Plus 系列，兩者皆在印度製造；教師可在螢幕上圈選內容啟動搜尋。同場展示 Lumio，支援英語與印地語，AI Assist 對齊 NCERT 課綱。印度區負責人表示，印度課堂要的是幫教師省時間、而不是增加工作量的科技。</p>
+        <div class="foryou"><b>對你而言：</b>圈選即搜尋讓老師不必離開正在講的畫面。自家大屏上老師要查資料時，得離開白板幾步？</div>
+        <p class="conf"><b>信心：中</b>　·　來源類型：產業媒體報導（Digital Terminal，內容近似新聞稿）；SMART 官網未找到對應新聞稿</p>
+        <div class="foot"><a class="src" href="https://digitalterminal.in/device/smart-technologies-showcases-made-in-india-ai-powered-interactive-boards-at-didac-india-2026" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-30</span></div>
+      </article>
+      <article class="card" data-level="context">
+        <div class="tags"><span class="tag context">背景脈絡</span><span class="tag region">APAC · 台灣 · 競品</span></div>
+        <h4>BenQ 連續五年獲選 HolonIQ「Taiwan EdTech 50」，稱全台逾 1,000 所學校導入</h4>
+        <p class="lead">BenQ 11/16 公告連續五年獲選 HolonIQ「Taiwan EdTech 50」，全台已有超過 1,000 所各級學校導入其智慧教育解決方案。旗艦 RP05 搭載 MediaTek 晶片、10 TOPS NPU，通過 Google EDLA 認證；軟體端點名 AI 課程大綱生成器與 AI Quiz，整合 AMS 帳號管理系統。</p>
+        <div class="foryou"><b>對你而言：</b>競品把 AI 出題和帳號管理綁在大屏上。老師在共用大屏登入後，AI 產生的題目會跟著帳號走嗎？</div>
+        <p class="conf"><b>信心：高</b>　·　來源類型：競品官方新聞（BenQ 台灣）；導入校數為公司自述</p>
+        <div class="foot"><a class="src" href="https://www.benq.com/zh-tw/education/news/benq-holoniq-2026-edtech.html" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-16</span></div>
+      </article>
+      <article class="card" data-level="context">
+        <div class="tags"><span class="tag context">背景脈絡</span><span class="tag region">APAC · 印尼 · 政府採購</span></div>
+        <h4>印尼總統目標年底前每校三到四台互動面板，已發放逾 7.2 萬台</h4>
+        <p class="lead">印尼國家通訊社 Antara 報導，總統 Prabowo 表示，希望年底前每校至少有三到四台互動面板；截至 2026 年 10 月已發放 72,258 台，2026 追加預算另撥 9 兆印尼盾（約 4.899 億美元）。報導未提及品牌或供應商。</p>
+        <div class="foryou"><b>對你而言：</b>一校多台會讓大屏進到更多一般教室。第一次用大屏的老師，開機後的第一個畫面能讓他知道下一步嗎？</div>
+        <p class="conf"><b>信心：高</b>　·　來源類型：國家通訊社報導（Antara）</p>
+        <div class="foot"><a class="src" href="https://en.antaranews.com/news/445731/prabowo-eyes-up-to-four-interactive-panels-per-school-by-end-of-2026" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-27</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cat" data-cat="軟體">
+    <div class="cat-head">
+      <div class="ico">🧩</div><h3>教育軟體競品</h3>
+      <span class="count"></span>
+    </div>
+    <div class="cards">
+      <article class="card" data-level="design">
+        <div class="tags"><span class="tag design">影響設計決策</span><span class="tag region">Global · 競品 · 管理權限</span></div>
+        <h4>Microsoft 新增管理設定，可把學生的 Copilot 鎖定只用 Study and Learn</h4>
+        <p class="lead">Microsoft 11/23 公告，M365 系統管理中心新增設定，可預選並鎖定 Copilot 只使用 Study and Learn；開啟後學生無法使用標準 Copilot Chat、其他代理程式或其他 Copilot 功能。鎖定只適用學生、套用於整個租用戶，目前不能指定群組；K-12 租用戶預設已預選。</p>
+        <div class="foryou"><b>對你而言：</b>競品讓管理員一鍵限定學生能用的 AI 範圍。自家學生端的 AI 功能，學區能只對學生關閉、保留給老師嗎？</div>
+        <p class="conf"><b>信心：高</b>　·　來源類型：官方產品部落格（Microsoft Education Blog）</p>
+        <div class="foot"><a class="src" href="https://techcommunity.microsoft.com/blog/educationblog/lock-copilot-chat-to-study-and-learn-for-students/4576011" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-23</span></div>
+      </article>
+      <article class="card" data-level="design">
+        <div class="tags"><span class="tag design">影響設計決策</span><span class="tag region">Global · 競品 · AI 作業</span></div>
+        <h4>Microsoft 教師可從 Assignments 指派 Study and Learn 或 Copilot，Study and Learn 自動帶入作業說明</h4>
+        <p class="lead">Microsoft 11/17 公告，教師可在 Teams 或透過 Microsoft 365 LTI 在 LMS 的 Assignments 中指派 Study and Learn 或 Copilot。Study and Learn 會自動帶入作業標題、說明與支援的檔案，Copilot 則不會。學生須年滿 13 歲、持 A1／A3／A5 授權並啟用 Copilot Chat；測驗與 Learning Accelerator 作業不支援。</p>
+        <div class="foryou"><b>對你而言：</b>差別在 AI 讀不讀得到作業內容。老師在自家課中使用 AI 時，AI 能讀到這堂課的教材嗎？</div>
+        <p class="conf"><b>信心：高</b>　·　來源類型：官方產品部落格（Microsoft Education Blog）</p>
+        <div class="foot"><a class="src" href="https://techcommunity.microsoft.com/blog/educationblog/assign-study-and-learn-or-copilot-from-assignments/4572691" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-17</span></div>
+      </article>
+      <article class="card" data-level="design">
+        <div class="tags"><span class="tag design">影響設計決策</span><span class="tag region">Global · 競品 · 管理端</span></div>
+        <h4>Google Classroom 記錄事件新增欄位，管理員可分辨變更來自使用者還是已連結的應用程式</h4>
+        <p class="lead">Google 11/16 公告，Google Classroom 在管理控制台的記錄事件新增「Actor application name」與「User device ID」兩個欄位，讓管理員分辨變更是來自 Classroom 裡的使用者，還是來自已連結的應用程式。適用 Education Fundamentals、Standard、Plus 與 Nonprofits；新欄位在安全性調查工具中只出現在含該工具的版本，如 Standard 與 Plus。</p>
+        <div class="foryou"><b>對你而言：</b>學區開始追查是哪個應用程式改了班級資料。自家同步名單或回寫資料時，學區管理員看得出是哪個產品做的嗎？</div>
+        <p class="conf"><b>信心：高</b>　·　來源類型：官方產品更新部落格（Google Workspace Updates）</p>
+        <div class="foot"><a class="src" href="https://workspaceupdates.googleblog.com/2026/11/more-detail-google-classroom-log-events-admin.html" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-16</span></div>
+      </article>
+      <article class="card" data-level="context">
+        <div class="tags"><span class="tag context">背景脈絡</span><span class="tag region">US · 互通性</span></div>
+        <h4>Clever 在 NEXT@ Clever 2026 對應用夥伴公布 2027 路線圖：Clever Complete 整合 rostering、SSO 與 LMS 串接</h4>
+        <p class="lead">Clever 11/18 發布給應用夥伴的 NEXT@ Clever 2026：Clever Complete 整合 rostering、SSO、LMS Connect 與 AnySchool；Clever 稱已連結 77% 美國學校。LMS Connect 把既有 Clever 整合延伸到 Google Classroom、Canvas 與 Schoology（需 API v3.1）；Native Onboarding、開發者沙箱等三項仍是搶先體驗、可選用。文中未給上線日期，並註明計畫與時程可能變動。</p>
+        <div class="foryou"><b>對你而言：</b>登入入口把 LMS 串接也打包進來。老師從 Canvas 或 Schoology 點進自家產品時，班級名單會自動帶過來嗎？</div>
+        <p class="conf"><b>信心：中</b>　·　來源類型：官方公司部落格（Clever）；路線圖未標時程</p>
+        <div class="foot"><a class="src" href="https://www.clever.com/blog/2026/11/product-roadmap-applications" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-18</span></div>
+      </article>
+      <article class="card" data-level="context">
+        <div class="tags"><span class="tag context">背景脈絡</span><span class="tag region">US · 州級資料串接</span></div>
+        <h4>印第安納州透過 Cambium ClearFrame 把州測驗結果送進教學軟體，首學年逾 200 萬筆</h4>
+        <p class="lead">EdTech Innovation Hub 報導，印第安納州透過 Cambium 的 ClearFrame 把州測驗結果送到教學軟體：第一個全州學年有超過 200 萬筆 Checkpoint 結果送達連結的教學工具，教育單位與軟體廠商間有 341 條連線，逾 31 萬名學生接受相關教學與介入；將擴展到 i-Ready、Reflex 與 Frax。</p>
+        <div class="foryou"><b>對你而言：</b>州測驗成績開始直接流進教學軟體。老師在自家報告裡看學生表現時，能對照到州測驗的同一個面向嗎？</div>
+        <p class="conf"><b>信心：中</b>　·　來源類型：產業媒體報導（EdTech Innovation Hub），內容多來自廠商</p>
+        <div class="foot"><a class="src" href="https://www.edtechinnovationhub.com/news/indiana-links-state-test-results-to-classroom-software-through-cambiums-clearframe" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-26</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cat" data-cat="UX">
+    <div class="cat-head">
+      <div class="ico">🎨</div><h3>UX / 設計趨勢</h3>
+      <span class="count"></span>
+    </div>
+    <div class="cards">
+      <article class="card" data-level="design">
+        <div class="tags"><span class="tag design">影響設計決策</span><span class="tag region">US · 手機禁令 · 研究</span></div>
+        <h4>研究：嚴格的手機禁令讓數學與閱讀進步略增，效果約等於每年多上一到兩週學</h4>
+        <p class="lead">K-12 Dive 報導，研究者分析 330 萬名學生、4,600 所學校 2021-22 至 2025-26 學年的 NWEA MAP Growth 資料，嚴格手機禁令的效果約等於每年多上一到兩週學；另一項 NBER 研究涵蓋 40,542 所學校，發現對學業成就影響很小。據 EdWeek，研究另配對收納袋廠商 Yondr 的資料，收納袋讓校園使用中的手機減少約 20%。</p>
+        <div class="foryou"><b>對你而言：</b>手機收起來後，學生手邊的裝置變少。若學生沒有個人裝置，自家課中互動還能怎麼進行？</div>
+        <p class="conf"><b>信心：高</b>　·　來源類型：產業媒體報導研究（K-12 Dive、Education Week）</p>
+        <div class="foot"><span><a class="src" href="https://www.k12dive.com/news/are-strict-school-cellphone-bans-working/874941/" target="_blank" rel="noopener">來源 ↗</a>　<a class="src" href="https://www.edweek.org/technology/students-made-more-math-reading-progress-after-their-schools-banned-phones/2026/11" target="_blank" rel="noopener">Yondr 資料與手機減少 ↗</a></span><span class="date">2026-11-17</span></div>
+      </article>
+      <article class="card" data-level="context">
+        <div class="tags"><span class="tag context">背景脈絡</span><span class="tag region">US · 手機禁令 · 學區</span></div>
+        <h4>LAUSD 花逾 600 萬美元執行手機禁令，學生與教職員調查結果好壞參半</h4>
+        <p class="lead">The 74 轉載 LAist 報導，LAUSD 在 2024-25 學年花約 635 萬美元在手機政策相關產品上，其中 Yondr 約 542 萬美元、Amazon 約 93 萬美元。逾 16 萬名學生與 2.1 萬名教職員填答調查：不到一半的高中生表示大部分時間上課更專心；國中教職員估計三分之二學生「大致」遵守。</p>
+        <div class="foryou"><b>對你而言：</b>學區已在問課堂管理的投資有沒有效。自家課中互動能讓老師看到哪些全班參與的跡象？</div>
+        <p class="conf"><b>信心：高</b>　·　來源類型：新聞報導學區調查資料（The 74 轉載 LAist）</p>
+        <div class="foot"><a class="src" href="https://www.the74million.org/article/lausd-spent-over-6-million-on-a-phone-ban-survey-data-show-mixed-results/" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-21</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cat" data-cat="市場">
+    <div class="cat-head">
+      <div class="ico">📊</div><h3>市場動向 / 展會報告</h3>
+      <span class="count"></span>
+    </div>
+    <div class="cards">
+      <article class="card" data-level="design">
+        <div class="tags"><span class="tag design">影響設計決策</span><span class="tag region">US · 採購 · 螢幕時間</span></div>
+        <h4>EdWeek Market Brief 學區採購優先序調查：課堂科技的輿論明顯轉向，推動課堂遠離螢幕、回到紙本</h4>
+        <p class="lead">EdWeek Market Brief 11/19 發布 EdWeek Research Center 2026 年 8–10 月全國調查摘要：公眾對課堂科技使用的看法出現明顯轉變，推動課堂遠離螢幕、回到紙本資源；K-12 主管對未來支出能力愈來愈悲觀；學區也開始能用 AI 自行建置工具。公開頁未提供樣本數，完整報告需付費。</p>
+        <div class="foryou"><b>對你而言：</b>採購端開始往紙本回流。學區評估大屏時，會把全班共看的畫面算進學生螢幕時間嗎？</div>
+        <p class="conf"><b>信心：中</b>　·　來源類型：產業研究報告摘要（EdWeek Market Brief）；完整數據需付費</p>
+        <div class="foot"><a class="src" href="https://marketbrief.edweek.org/education-market/school-district-purchasing-priorities-in-2027-28/2026/11" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-19</span></div>
+      </article>
+      <article class="card" data-level="design">
+        <div class="tags"><span class="tag design">影響設計決策</span><span class="tag region">US · 資料外洩</span></div>
+        <h4>Turnitin 與 College Board 發生資安事件，使用者資料外洩</h4>
+        <p class="lead">K-12 Dive 報導，Turnitin 表示 10/1 至 11/23 間在部分系統偵測到未經授權的活動，目前沒有跡象顯示學生繳交的報告遭存取，已由 Kroll 調查。College Board 表示事件涉及複雜的 AI 工具，目前沒有證據顯示考試成績與內容庫遭不當存取；CSS Profile 財務補助表單一度暫時無法使用。</p>
+        <div class="foryou"><b>對你而言：</b>入侵期間跨了近兩個月。學區事後要查哪些學生資料被讀取時，自家管理端有存取紀錄可以提供嗎？</div>
+        <p class="conf"><b>信心：高</b>　·　來源類型：產業媒體報導（K-12 Dive）</p>
+        <div class="foot"><a class="src" href="https://www.k12dive.com/news/cybersecurity-incidents-expose-college-board-turnitin-user-data/875907/" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-30</span></div>
+      </article>
+      <article class="card" data-level="context">
+        <div class="tags"><span class="tag context">背景脈絡</span><span class="tag region">US · 招生下滑</span></div>
+        <h4>紐約市公立學校一年少約 2.3 萬名學生、近 3%</h4>
+        <p class="lead">The 74 轉載 Chalkbeat 報導，紐約市公立學校一年少了約 23,000 名學生、近 3%；過去十年流失約 20 萬人、近 20%，市府預估到 2034-35 學年再減 13 萬人。紐約市自 2020 年來已花近 20 億美元，補貼招生下滑學校的預算。</p>
+        <div class="foryou"><b>對你而言：</b>招生下滑會帶來併班與關校。教室合併後，老師在新教室的大屏上找得回自己的課程與設定嗎？</div>
+        <p class="conf"><b>信心：高</b>　·　來源類型：新聞報導（The 74 轉載 Chalkbeat）</p>
+        <div class="foot"><a class="src" href="https://www.the74million.org/article/nyc-public-school-enrollment-drops-raising-questions-over-budgets-and-closures/" target="_blank" rel="noopener">來源 ↗</a><span class="date">2026-11-18</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 取樣方式 -->
+  <section class="method">
+    <p><b>本期取樣與查證方式</b>　蒐集區間 2026/11/16–12/01，與前期（2026-11-15，區間 11/03–11/15）銜接，期間無空隙。</p>
+    <p>五大面向各做多次日期精確搜尋，逐層掃描一手／權威層（政府公告、廠商 newsroom 與官方部落格、版本更新說明、財報新聞稿）→ 產業媒體層（K-12 Dive、EdWeek、EdWeek Market Brief、EdTech Innovation Hub、The 74）→ 展會／報告層。軟體競品已個別查詢 Canva for Education、SchoolAI、ClassDojo、Microsoft Education；IFP 競品已逐家查詢 Promethean（含母公司 Mynd.ai）、SMART、BenQ、Samsung、Newline、Clevertouch、Vibe。</p>
+    <p>每則來源均已開頁核對內容、網址與真實發布日期，並標信心等級與來源類型；排序以競品動態與相關市場訊號優先，AI 通論類項目降權。</p>
+  </section>
+
+  <footer>
+    <div>EdTech 雙週報 · 本期 2026-12-01 · 蒐集區間 2026/11/16–12/01</div>
+    <div class="ftag">本期僅保留可查證於本期的項目並回溯一手來源。連結為原始來源，請以原文為準。下期預定 2026-12-15。</div>
+  </footer>
+
+</div>
+
+<script>
+  // 設計決策過濾開關
+  (function(){
+    var toggle=document.getElementById('designOnly');
+    var cats=document.querySelectorAll('.cat');
+    function apply(){
+      var on=toggle.checked;
+      cats.forEach(function(cat){
+        var cards=cat.querySelectorAll('.card');
+        var shown=0;
+        cards.forEach(function(c){
+          var keep=!on || c.getAttribute('data-level')==='design';
+          c.classList.toggle('hidden',!keep);
+          if(keep) shown++;
+        });
+        var emptyEl=cat.querySelector('.empty');
+        if(emptyEl && cat.querySelectorAll('.card').length>0){
+          if(shown===0){
+            emptyEl.textContent='本區本期無「影響設計決策」項目';
+            emptyEl.classList.remove('hidden');
+          } else {
+            emptyEl.classList.add('hidden');
+          }
+        }
+        var countEl=cat.querySelector('.count');
+        if(countEl) countEl.textContent=shown+' 則';
+      });
+    }
+    cats.forEach(function(cat){
+      var n=cat.querySelectorAll('.card').length;
+      var c=cat.querySelector('.count'); if(c)c.textContent=n+' 則';
+    });
+    toggle.addEventListener('change',apply);
+  })();
+</script>
+</body>
+</html>
